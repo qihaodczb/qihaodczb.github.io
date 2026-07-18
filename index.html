@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>盛夏未完 · Ma告别计划</title>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- APlayer & Meting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/meting/dist/Meting.min.js">
+    </script>
+
+    <style>
+        /* ---------- 全局 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 165, 116, 0.4);
+            border-radius: 4px;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Apple San', 'Helvetica Neue', -apple-system, sans-serif;
+            background: #0a0806;
+            color: #f0ebe5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ---------- 背景 ---------- */
+        #bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: #0a0806;
+            overflow: hidden;
+        }
+        #bg-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+            filter: brightness(0.6) saturate(0.7);
+            transition: opacity 1.2s ease;
+        }
+        #bg-layer .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(80, 55, 35, 0.3) 0%, rgba(10, 8, 6, 0.75) 70%);
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            pointer-events: none;
+            animation: glowDrift 18s ease-in-out infinite alternate;
+        }
+        .glow.g1 {
+            width: 50vw;
+            height: 50vw;
+            background: rgba(212, 165, 116, 0.15);
+            top: -10%;
+            left: -10%;
+            animation-duration: 22s;
+        }
+        .glow.g2 {
+            width: 40vw;
+            height: 40vw;
+            background: rgba(196, 149, 106, 0.10);
+            bottom: -5%;
+            right: -5%;
+            animation-duration: 26s;
+            animation-delay: -6s;
+        }
+        .glow.g3 {
+            width: 30vw;
+            height: 30vw;
+            background: rgba(232, 213, 184, 0.08);
+            top: 40%;
+            left: 50%;
+            animation-duration: 20s;
+            animation-delay: -12s;
+        }
+        @keyframes glowDrift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(6%, 4%) scale(1.15);
+            }
+            66% {
+                transform: translate(-4%, 8%) scale(0.9);
+            }
+            100% {
+                transform: translate(2%, -6%) scale(1.1);
+            }
+        }
+
+        /* ---------- 主容器 ---------- */
+        .app {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 18px 30px;
+        }
+
+        /* ---------- 头部 ---------- */
+        .header {
+            text-align: center;
+            padding: 28px 0 12px;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a574 50%, #c4956a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(212, 165, 116, 0.15);
+            margin-bottom: 6px;
+        }
+        .header .sub {
+            font-size: 0.9rem;
+            color: rgba(240, 235, 229, 0.5);
+            letter-spacing: 6px;
+            font-weight: 300;
+        }
+
+        /* ---------- 每日一言 ---------- */
+        .daily-quote {
+            margin: 16px auto 24px;
+            max-width: 620px;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 40px;
+            border: 1px solid rgba(212, 165, 116, 0.12);
+            text-align: center;
+            font-size: 0.95rem;
+            color: rgba(240, 235, 229, 0.8);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        .daily-quote i {
+            color: #d4a574;
+            margin: 0 8px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        .daily-quote .source {
+            color: rgba(212, 165, 116, 0.6);
+            font-size: 0.8rem;
+            margin-left: 6px;
+        }
+
+        /* ---------- 歌单 ---------- */
+        .playlist-section {
+            margin: 10px 0 28px;
+            padding: 20px 22px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 165, 116, 0.08);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .playlist-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 16px;
+            margin-bottom: 8px;
+        }
+        .playlist-header .name {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #f0ebe5;
+            letter-spacing: 1px;
+        }
+        .playlist-header .name i {
+            color: #d4a574;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+        .playlist-header .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .playlist-header .tags span {
+            padding: 2px 14px;
+            border-radius: 20px;
+            background: rgba(212, 165, 116, 0.12);
+            border: 1px solid rgba(212, 165, 116, 0.10);
+            font-size: 0.7rem;
+            color: rgba(240, 235, 229, 0.6);
+            letter-spacing: 0.5px;
+        }
+        .playlist-desc {
+            position: relative;
+            font-size: 0.85rem;
+            color: rgba(240, 235, 229, 0.55);
+            line-height: 1.6;
+            margin: 6px 0 14px;
+            padding-left: 4px;
+            max-height: 3.2em;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+        }
+        .playlist-desc.expanded {
+            max-height: 200px;
+        }
+        .playlist-desc .toggle-desc {
+            display: inline-block;
+            margin-top: 2px;
+            color: #d4a574;
+            font-size: 0.75rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .playlist-desc .toggle-desc:hover {
+            opacity: 1;
+        }
+        .playlist-desc .toggle-desc i {
+            font-size: 0.6rem;
+            margin-left: 4px;
+        }
+
+        /* APlayer 覆盖 */
+        .aplayer {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border-radius: 16px !important;
+            border: 1px solid rgba(212, 165, 116, 0.06) !important;
+            box-shadow: none !important;
+            font-family: 'PingFang SC', 'Apple San', sans-serif !important;
+        }
+        .aplayer .aplayer-info .aplayer-music .aplayer-title {
+            color: #f0ebe5 !important;
+            font-weight: 400 !important;
+        }
+        .aplayer .aplayer-info .aplayer-music .aplayer-author {
+            color: rgba(240, 235, 229, 0.4) !important;
+        }
+        .aplayer .aplayer-pic {
+            border-radius: 12px !important;
+        }
+        .aplayer .aplayer-bar .aplayer-loaded {
+            background: rgba(212, 165, 116, 0.15) !important;
+        }
+        .aplayer .aplayer-bar .aplayer-played {
+            background: linear-gradient(90deg, #d4a574, #c4956a) !important;
+        }
+        .aplayer .aplayer-bar .aplayer-thumb {
+            background: #d4a574 !important;
+            box-shadow: 0 0 12px rgba(212, 165, 116, 0.3) !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-time-inner {
+            color: rgba(240, 235, 229, 0.5) !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap .aplayer-volume-bar-wrap .aplayer-volume-bar .aplayer-volume-played {
+            background: #d4a574 !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap .aplayer-volume-bar-wrap .aplayer-volume-bar .aplayer-volume-thumb {
+            background: #d4a574 !important;
+        }
+        .aplayer .aplayer-list ol li {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+            color: rgba(240, 235, 229, 0.6) !important;
+        }
+        .aplayer .aplayer-list ol li:hover {
+            background: rgba(212, 165, 116, 0.06) !important;
+        }
+        .aplayer .aplayer-list ol li.aplayer-list-light {
+            background: rgba(212, 165, 116, 0.10) !important;
+            color: #f0ebe5 !important;
+        }
+        .aplayer .aplayer-list ol li .aplayer-list-cur {
+            background: #d4a574 !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap .aplayer-volume-bar-wrap {
+            background: rgba(255, 255, 255, 0.06) !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap .aplayer-volume-bar-wrap .aplayer-volume-bar .aplayer-volume-played {
+            background: #d4a574 !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap .aplayer-volume-bar-wrap .aplayer-volume-bar .aplayer-volume-thumb {
+            background: #d4a574 !important;
+        }
+
+        .playlist-power {
+            text-align: right;
+            font-size: 0.65rem;
+            color: rgba(240, 235, 229, 0.2);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+        .playlist-power i {
+            margin-right: 4px;
+        }
+
+        /* ---------- 弹幕区域（高度 450px） ---------- */
+        .danmaku-wrapper {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            margin: 16px 0 28px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 165, 116, 0.05);
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.2);
+        }
+        .danmaku-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .danmaku-item {
+            position: absolute;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: rgba(240, 235, 229, 0.85);
+            padding: 4px 18px;
+            border-radius: 30px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            pointer-events: none;
+            will-change: transform;
+            letter-spacing: 0.3px;
+            /* 移除 animation 相关，由 JS 驱动 */
+        }
+        .danmaku-item .d-nick {
+            color: #d4a574;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+        .danmaku-item .d-nick.anon {
+            color: rgba(240, 235, 229, 0.35);
+            font-weight: 300;
+        }
+        .danmaku-item .d-divider {
+            color: rgba(255, 255, 255, 0.1);
+            margin: 0 4px;
+        }
+
+        /* ---------- 留言板 ---------- */
+        .board-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 12px 0 18px;
+            padding: 0 4px;
+        }
+        .board-header h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #f0ebe5;
+        }
+        .board-header h2 i {
+            color: #d4a574;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        .board-header .count {
+            font-size: 0.8rem;
+            color: rgba(240, 235, 229, 0.25);
+            letter-spacing: 1px;
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- 信件卡片 ---------- */
+        .letter-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 165, 116, 0.06);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            overflow: hidden;
+            min-height: 140px;
+        }
+        .letter-card:hover {
+            border-color: rgba(212, 165, 116, 0.15);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .letter-card .envelope {
+            padding: 22px 24px 18px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-origin: top center;
+        }
+        .letter-card.open .envelope {
+            transform: translateY(-40px) scale(0.92);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .letter-card .envelope .top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .letter-card .envelope .name {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #f0ebe5;
+            letter-spacing: 0.5px;
+        }
+        .letter-card .envelope .name .anon-badge {
+            font-size: 0.6rem;
+            color: rgba(240, 235, 229, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 1px 12px;
+            border-radius: 20px;
+            margin-left: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            font-weight: 300;
+        }
+        .letter-card .envelope .class {
+            font-size: 0.75rem;
+            color: rgba(240, 235, 229, 0.25);
+            margin-top: 2px;
+        }
+        .letter-card .envelope .date {
+            font-size: 0.7rem;
+            color: rgba(240, 235, 229, 0.2);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .letter-card .envelope .preview {
+            font-size: 0.9rem;
+            color: rgba(240, 235, 229, 0.5);
+            line-height: 1.6;
+            margin-top: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+        .letter-card .envelope .seal {
+            display: inline-block;
+            margin-top: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #d4a574, #a8845a);
+            box-shadow: 0 4px 20px rgba(212, 165, 116, 0.2), inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            opacity: 0.6;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .letter-card .envelope .seal::after {
+            content: '✧';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 12px;
+        }
+        .letter-card.open .envelope .seal {
+            transform: scale(0.4) rotate(60deg);
+            opacity: 0;
+        }
+
+        .letter-card .envelope .hint-open {
+            font-size: 0.6rem;
+            color: rgba(212, 165, 116, 0.2);
+            margin-top: 10px;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+        .letter-card:hover .envelope .hint-open {
+            opacity: 1;
+        }
+
+        .letter-card .letter-body {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding: 0 24px 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            border-top: 1px solid rgba(212, 165, 116, 0.04);
+        }
+        .letter-card.open .letter-body {
+            max-height: 800px;
+            opacity: 1;
+            transform: translateY(0);
+            padding: 20px 24px 24px;
+        }
+
+        .letter-body .content {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: rgba(240, 235, 229, 0.75);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .letter-body .content .image-attach {
+            margin-top: 14px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 165, 116, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 220px;
+        }
+        .letter-body .content .image-attach img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .letter-body .content .image-attach:hover img {
+            transform: scale(1.02);
+        }
+        .letter-body .content .image-attach .img-label {
+            font-size: 0.6rem;
+            color: rgba(240, 235, 229, 0.15);
+            text-align: center;
+            padding: 4px 0 6px;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .letter-body .signature {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 0.8rem;
+            color: rgba(212, 165, 116, 0.3);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(212, 165, 116, 0.04);
+            padding-top: 14px;
+            font-weight: 300;
+        }
+        .letter-body .signature .s-name {
+            color: rgba(212, 165, 116, 0.5);
+        }
+        .letter-body .signature .s-date {
+            font-size: 0.7rem;
+            color: rgba(240, 235, 229, 0.15);
+            margin-left: 10px;
+        }
+
+        /* ---------- 图片模态框 ---------- */
+        .img-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        .img-modal.active {
+            display: flex;
+        }
+        .img-modal img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 24px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(212, 165, 116, 0.08);
+            object-fit: contain;
+            animation: scaleIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .img-modal .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 36px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+        .img-modal .close-btn:hover {
+            color: rgba(255, 255, 255, 0.7);
+            transform: rotate(90deg);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.92);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- 底部 ---------- */
+        .footer {
+            margin-top: 50px;
+            padding: 32px 0 24px;
+            border-top: 1px solid rgba(212, 165, 116, 0.06);
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(240, 235, 229, 0.2);
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+        }
+        .footer .main-brand {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: rgba(240, 235, 229, 0.3);
+            margin-bottom: 10px;
+        }
+        .footer .main-brand i {
+            color: #d4a574;
+            opacity: 0.4;
+        }
+        .footer .links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-top: 12px;
+        }
+        .footer .links button {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 165, 116, 0.08);
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: rgba(240, 235, 229, 0.3);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+        }
+        .footer .links button:hover {
+            background: rgba(212, 165, 116, 0.08);
+            border-color: rgba(212, 165, 116, 0.2);
+            color: rgba(240, 235, 229, 0.6);
+            transform: translateY(-1px);
+        }
+        .footer .links button i {
+            margin-right: 6px;
+            color: #d4a574;
+            opacity: 0.5;
+        }
+        .footer .links .sep {
+            color: rgba(255, 255, 255, 0.04);
+        }
+
+        /* ---------- 开源项目模态框 ---------- */
+        .oss-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 998;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .oss-modal.active {
+            display: flex;
+        }
+        .oss-modal .panel {
+            background: rgba(20, 16, 14, 0.92);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 32px;
+            border: 1px solid rgba(212, 165, 116, 0.06);
+            padding: 36px 40px 32px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .oss-modal .panel h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #f0ebe5;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .oss-modal .panel h3 i {
+            color: #d4a574;
+            font-size: 1rem;
+        }
+        .oss-modal .panel .close-oss {
+            float: right;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: inherit;
+            padding: 0 4px;
+        }
+        .oss-modal .panel .close-oss:hover {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .oss-modal .panel ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .oss-modal .panel ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.85rem;
+            color: rgba(240, 235, 229, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 300;
+        }
+        .oss-modal .panel ul li:last-child {
+            border-bottom: none;
+        }
+        .oss-modal .panel ul li i {
+            color: #d4a574;
+            font-size: 0.8rem;
+            width: 20px;
+            text-align: center;
+            opacity: 0.5;
+        }
+        .oss-modal .panel ul li .lib-name {
+            color: rgba(240, 235, 229, 0.7);
+        }
+        .oss-modal .panel ul li .lib-desc {
+            font-size: 0.7rem;
+            color: rgba(240, 235, 229, 0.2);
+            margin-left: auto;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 640px) {
+            .app {
+                padding: 12px 12px 20px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+            .header .sub {
+                font-size: 0.75rem;
+                letter-spacing: 3px;
+            }
+            .daily-quote {
+                font-size: 0.8rem;
+                padding: 10px 16px;
+                margin: 10px 0 16px;
+                border-radius: 28px;
+            }
+            .playlist-section {
+                padding: 14px 16px 14px;
+                border-radius: 18px;
+            }
+            .playlist-header .name {
+                font-size: 1rem;
+            }
+            .playlist-header .tags span {
+                font-size: 0.6rem;
+                padding: 1px 10px;
+            }
+            .playlist-desc {
+                font-size: 0.75rem;
+            }
+            .danmaku-wrapper {
+                height: 300px;
+                border-radius: 14px;
+                margin: 10px 0 18px;
+            }
+            .danmaku-item {
+                font-size: 0.75rem;
+                padding: 2px 12px;
+            }
+            .messages-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .letter-card .envelope {
+                padding: 18px 18px 14px;
+            }
+            .letter-card .envelope .name {
+                font-size: 0.95rem;
+            }
+            .letter-card .envelope .preview {
+                font-size: 0.8rem;
+            }
+            .letter-body .content {
+                font-size: 0.82rem;
+            }
+            .letter-body .content .image-attach {
+                max-width: 160px;
+            }
+            .letter-card.open .letter-body {
+                padding: 14px 18px 18px;
+            }
+            .board-header h2 {
+                font-size: 1.1rem;
+            }
+            .img-modal {
+                padding: 16px;
+            }
+            .img-modal img {
+                max-width: 98%;
+                max-height: 80%;
+            }
+            .oss-modal .panel {
+                padding: 24px 20px 24px;
+                border-radius: 24px;
+            }
+            .oss-modal .panel h3 {
+                font-size: 0.95rem;
+            }
+            .oss-modal .panel ul li {
+                font-size: 0.75rem;
+                padding: 6px 0;
+            }
+            .footer {
+                font-size: 0.75rem;
+                padding: 24px 0 18px;
+            }
+            .footer .main-brand {
+                font-size: 0.9rem;
+            }
+            .footer .links button {
+                font-size: 0.7rem;
+                padding: 4px 14px;
+            }
+            .playlist-power {
+                font-size: 0.55rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .danmaku-wrapper {
+                height: 220px;
+            }
+            .danmaku-item {
+                font-size: 0.65rem;
+                padding: 1px 10px;
+            }
+            .letter-card .envelope .top-line {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .letter-card .envelope .date {
+                font-size: 0.6rem;
+            }
+        }
+
+        .text-glow {
+            text-shadow: 0 0 40px rgba(212, 165, 116, 0.05);
+        }
+        .no-select {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======== 背景层 ======== -->
+    <div id="bg-layer">
+        <img id="bg-img" src="https://picsum.photos/1920/1080" alt="" />
+        <div class="overlay"></div>
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+        <div class="glow g3"></div>
+    </div>
+
+    <!-- ======== 图片查看模态框 ======== -->
+    <div class="img-modal" id="imgModal">
+        <button class="close-btn" id="imgModalClose"><i class="fas fa-times"></i></button>
+        <img id="imgModalSrc" src="" alt="留言附圖" />
+    </div>
+
+    <!-- ======== 开源项目模态框 ======== -->
+    <div class="oss-modal" id="ossModal">
+        <div class="panel">
+            <button class="close-oss" id="ossModalClose"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-cube"></i> 开源项目 · 致谢</h3>
+            <ul id="ossList">
+                <!-- JS 动态填充 -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- ======== 主应用 ======== -->
+    <div class="app">
+
+        <!-- 头部 -->
+        <div class="header">
+            <h1>盛夏未完</h1>
+            <div class="sub">· Ma 告别计划 ·</div>
+        </div>
+
+        <!-- 每日一言 -->
+        <div class="daily-quote" id="dailyQuote">
+            <i class="fas fa-quote-left"></i>
+            <span id="quoteText">载入中...</span>
+            <i class="fas fa-quote-right"></i>
+            <span class="source" id="quoteSource"></span>
+        </div>
+
+        <!-- 歌单 -->
+        <div class="playlist-section">
+            <div class="playlist-header">
+                <div class="name">
+                    <i class="fas fa-music"></i> 盛夏未完：把夏天的歌装进毕业行李箱
+                </div>
+                <div class="tags">
+                    <span>华语</span>
+                    <span>欧美</span>
+                    <span>流行</span>
+                </div>
+            </div>
+            <div class="playlist-desc" id="playlistDesc">
+                祝你毕业快乐，也祝夏天才刚刚开始。歌单收录那些代表毕业、也适合在夏天播放的歌曲。从校园广播到离校那天，从和朋友的合唱到一个人踏上下一程，这些歌陪你记住盛夏，也陪你去往新的夏天。愿我们带着喜欢继续出发，盛夏未完，故事也还在播放。
+                <button class="toggle-desc" id="toggleDescBtn"><i class="fas fa-chevron-down"></i> 展开</button>
+            </div>
+            <meting-js server="netease" type="playlist" id="18142127531" autoplay="false" theme="#D4A574" preload="auto" list-max-height="160px">
+            </meting-js>
+            <div class="playlist-power"><i class="fas fa-cloud-music"></i> Powered by 网易云音乐</div>
+        </div>
+
+        <!-- 弹幕（高度 450px） -->
+        <div class="danmaku-wrapper">
+            <div class="danmaku-container" id="danmakuContainer"></div>
+        </div>
+
+        <!-- 留言板 -->
+        <div class="board-header">
+            <h2><i class="fas fa-envelope"></i> 留言板</h2>
+            <span class="count" id="msgCount"></span>
+        </div>
+        <div class="messages-grid" id="messagesGrid">
+            <!-- 由 JS 动态生成 -->
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <div class="main-brand"><i class="fas fa-feather-alt"></i> Powered by Baiseren Studio</div>
+            <div class="links">
+                <button id="ossTrigger"><i class="fas fa-cube"></i> 查看开源项目</button>
+                <span class="sep">·</span>
+                <span style="color:rgba(240,235,229,0.1); font-size:0.7rem;"><i class="fas fa-heart" style="color:rgba(212,165,116,0.15);"></i> 盛夏未完 · 故事继续</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  数据
+        // ============================================================
+
+        const messages = [{
+            id: '783467',
+            name: '白色人',
+            class: '初二 10 班',
+            content: '老师好，说实话这学期就这样过去了，我还没有准备好呢😭，我坦白和你讲，在我目前的学习生涯中，我真的从来没有见过像你这样的老师，愿意和学生一起去参与游戏，我感觉你不是老师，更像是我们的「好朋友」。 我创建此网站的初衷就是为了让你有一个「难忘的实习经历」所以，我联合你教过的班级一起为你准备了一份「特别的礼物」，希望你能喜欢。 最后祝你工作顺利，永远年轻，永远保持热爱！',
+            anonymous: false,
+            time: '2026-07-04 11:02:50',
+            ip: '162.158.90.210'
+        }, {
+            id: '374439',
+            name: '金亿H',
+            class: '初二 10 班',
+            content: '老师好，你是我见过最有趣的一个体育老师，在这炎炎夏日里我们应该是在太阳底下晒着，而你会体谅我们热，谢谢你。 希望你去了一个新的地方仍然会记得我们，愿你工作顺利，满腔热血，天天开心',
+            anonymous: false,
+            time: '2026-07-04 16:16:03',
+            ip: '172.69.33.65'
+        }, {
+            id: '427091',
+            name: '匿名',
+            class: '',
+            content: '余生再见呀老',
+            anonymous: true,
+            time: '2026-07-04 19:07:32',
+            ip: '104.23.166.6'
+        }, {
+            id: '441642',
+            name: '匿名',
+            class: '',
+            content: '加油少年',
+            anonymous: true,
+            time: '2026-07-04 19:24:06',
+            ip: '172.71.151.173'
+        }, {
+            id: '239973',
+            name: '是泠不是冷.',
+            class: '',
+            content: '水无定 花已尽',
+            anonymous: false,
+            time: '2026-07-04 20:12:34',
+            ip: '104.23.170.107',
+            hasImage: true,
+            imagePath: 'file/1.jpg'
+        }, {
+            id: '60273',
+            name: '匿名',
+            class: '',
+            content: '老er~',
+            anonymous: true,
+            time: '2026-07-08 15:19:26',
+            ip: '172.69.33.65',
+        }, {
+            id: '60273',
+            name: '糊糊',
+            class: '初二10班',
+            content: '在这短暂的一个学期里，您是让我们第一次觉得体育课是这么的快乐，也是我们第一次如此的期待上体育课，您会细心的把我们成长的每一刻记录下来并细心的剪辑。时光像流水缓慢向前，我们的青春也是如此，感谢您在我们的青春留下了这浓墨重彩的一笔！（记得想我们）',
+            anonymous: false,
+            time: '2026-07-08 15:19:26',
+            ip: '172.69.33.65'
+        }];
+
+        const danmakuData = [
+            { nick: '磊', content: '老师再见' },
+            { nick: '匿名', content: '心之所动，且就随缘去吧~' },
+            { nick: '匿名', content: '谢谢你的存在' },
+            { nick: '匿名', content: '爱与喜欢是不同的，喜欢是一种感觉，爱是一种责任' },
+            { nick: '匿名', content: '心有所想，心有所向' },
+            { nick: '爱与恨', content: '重要的并不是存在着什么，而是心中有什么' },
+            { nick: 'L1uXx', content: 'Hope you have a good one every day!' },
+            { nick: '匿名', content: '水无定 花有尽' },
+            { nick: '白', content: '余生再见老' },
+            { nick: '金', content: '加油奥利给' },
+            { nick: '匿名', content: '欲买桂花同载酒，终不似，少年游' },
+            { nick: '白色人', content: '天天开心' },
+            { nick: '糊糊', content: '感谢您在我们的青春留下了最浓墨重彩的一笔' }
+        ];
+
+        const ossProjects = [
+            { name: 'APlayer', desc: 'HTML5 音乐播放器' },
+            { name: 'Meting.js', desc: '网易云音乐 / 多平台集成' },
+            { name: 'Font Awesome 6', desc: '开源图标库' },
+            { name: 'PingFang SC', desc: '苹方系统字体' },
+            { name: 'Picsum Photos', desc: '随机图片占位服务' },
+            { name: 'Hitokoto 一言', desc: '每日一言 API' },
+            { name: 'NeteaseCloudMusicApi', desc: '网易云音乐 API 服务' },
+            { name: 'Normalize.css', desc: 'CSS 样式重置' },
+            { name: 'Google Fonts 子集', desc: '中文字体回退支持' },
+            { name: 'Baiseren Studio', desc: '设计 & 集成' }
+        ];
+
+        // ============================================================
+        //  渲染留言
+        // ============================================================
+
+        function renderMessages() {
+            const grid = document.getElementById('messagesGrid');
+            grid.innerHTML = '';
+            messages.forEach((msg, idx) => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.dataset.index = idx;
+
+                const displayName = msg.anonymous ? '匿名' : msg.name;
+                const isAnon = msg.anonymous;
+                const hasClass = msg.class && msg.class.trim() !== '';
+                const previewText = msg.content.length > 40 ? msg.content.slice(0, 40) + '…' : msg.content;
+
+                const dateObj = new Date(msg.time);
+                const dateStr = dateObj.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+                const timeStr = dateObj.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+
+                card.innerHTML = `
+                    <div class="envelope">
+                        <div class="top-line">
+                            <div>
+                                <span class="name">${displayName}${isAnon ? '<span class="anon-badge"><i class="fas fa-user-secret"></i> 匿名</span>' : ''}</span>
+                                ${hasClass ? `<div class="class"><i class="fas fa-school" style="opacity:0.3;font-size:0.6rem;margin-right:4px;"></i>${msg.class}</div>` : ''}
+                            </div>
+                            <span class="date"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>${dateStr} ${timeStr}</span>
+                        </div>
+                        <div class="preview">${previewText}</div>
+                        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <div class="seal"></div>
+                            <span class="hint-open"><i class="fas fa-hand-point-left"></i> 轻触拆信</span>
+                        </div>
+                    </div>
+                    <div class="letter-body">
+                        <div class="content">
+                            ${msg.content.replace(/\n/g, '<br>')}
+                            ${msg.hasImage && msg.imagePath ? `
+                                <div class="image-attach" data-img="${msg.imagePath}">
+                                    <img src="${msg.imagePath}" alt="留言附图" loading="lazy" onerror="this.style.display='none'" />
+                                    <div class="img-label"><i class="fas fa-image"></i> 点击查看</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="signature">
+                            <span class="s-name">— ${displayName}</span>
+                            <span class="s-date">${dateStr}</span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('.image-attach')) return;
+                    this.classList.toggle('open');
+                });
+
+                const imgWrap = card.querySelector('.image-attach');
+                if (imgWrap) {
+                    imgWrap.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const src = this.dataset.img;
+                        if (src) openImageModal(src);
+                    });
+                }
+
+                grid.appendChild(card);
+            });
+
+            document.getElementById('msgCount').textContent = `共 ${messages.length} 封信`;
+        }
+
+        // ============================================================
+        //  图片模态框
+        // ============================================================
+
+        function openImageModal(src) {
+            const modal = document.getElementById('imgModal');
+            const img = document.getElementById('imgModalSrc');
+            img.src = src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imgModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('imgModalClose').addEventListener('click', closeImageModal);
+        document.getElementById('imgModal').addEventListener('click', function(e) {
+            if (e.target === this) closeImageModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+                closeOssModal();
+            }
+        });
+
+        // ============================================================
+        //  弹幕引擎 (JavaScript驱动，彻底解决卡顿)
+        // ============================================================
+
+        let danmakuManager = {
+            items: [],
+            container: null,
+            wrapperWidth: 0,
+            animId: null,
+            lastTimestamp: 0,
+            running: false
+        };
+
+        function initDanmaku() {
+            const container = document.getElementById('danmakuContainer');
+            const wrapper = container.parentElement;
+            const wrapperWidth = wrapper.clientWidth;
+            const wrapperHeight = wrapper.clientHeight;
+
+            // 清空容器
+            container.innerHTML = '';
+            // 取消正在运行的动画
+            if (danmakuManager.animId) {
+                cancelAnimationFrame(danmakuManager.animId);
+                danmakuManager.animId = null;
+            }
+
+            // 创建弹幕元素并测量宽度
+            const items = [];
+            danmakuData.forEach((data) => {
+                const el = document.createElement('div');
+                el.className = 'danmaku-item';
+                const isAnon = data.nick === '匿名';
+                const nickClass = isAnon ? 'd-nick anon' : 'd-nick';
+                el.innerHTML = `
+                    <span class="${nickClass}">${data.nick}</span>
+                    <span class="d-divider">·</span>
+                    <span>${data.content}</span>
+                `;
+                // 设置样式但不显示
+                el.style.position = 'absolute';
+                el.style.whiteSpace = 'nowrap';
+                el.style.visibility = 'hidden';
+                el.style.pointerEvents = 'none';
+                container.appendChild(el);
+
+                // 测量宽度
+                const rect = el.getBoundingClientRect();
+                const width = rect.width || el.offsetWidth || 100; // fallback
+                el.style.visibility = 'visible';
+
+                // 随机垂直位置 (10%~80%)
+                const top = 10 + Math.random() * 70;
+                // 随机速度 (px/秒) 80~200
+                const speed = 60 + Math.random() * 120;
+                // 随机初始X位置 (从右侧开始，偏移0~200px)
+                const startX = wrapperWidth + 50 + Math.random() * 150;
+
+                el.style.top = top + '%';
+                el.style.transform = `translateX(${startX}px)`;
+                // 随机大小
+                const sizeScale = 0.85 + Math.random() * 0.3;
+                el.style.fontSize = (0.85 * sizeScale) + 'rem';
+                el.style.opacity = 0.6 + Math.random() * 0.35;
+
+                items.push({
+                    element: el,
+                    x: startX,
+                    speed: speed,
+                    width: width,
+                    topPercent: top
+                });
+            });
+
+            danmakuManager.items = items;
+            danmakuManager.container = container;
+            danmakuManager.wrapperWidth = wrapperWidth;
+            danmakuManager.running = true;
+            danmakuManager.lastTimestamp = performance.now();
+
+            // 开始动画循环
+            function animate(timestamp) {
+                if (!danmakuManager.running) return;
+                const delta = (timestamp - danmakuManager.lastTimestamp) / 1000; // 秒
+                danmakuManager.lastTimestamp = timestamp;
+
+                const currentWidth = danmakuManager.wrapperWidth || wrapper.clientWidth;
+
+                danmakuManager.items.forEach((item) => {
+                    // 移动
+                    item.x -= item.speed * delta;
+                    // 如果完全移出左侧，重置到右侧
+                    if (item.x < -item.width - 50) {
+                        item.x = currentWidth + 50 + Math.random() * 200;
+                        // 重置垂直位置，增加变化
+                        item.topPercent = 10 + Math.random() * 70;
+                        item.element.style.top = item.topPercent + '%';
+                    }
+                    item.element.style.transform = `translateX(${item.x}px)`;
+                });
+
+                danmakuManager.animId = requestAnimationFrame(animate);
+            }
+
+            danmakuManager.animId = requestAnimationFrame(animate);
+
+            // 监听窗口大小变化，更新宽度
+            function handleResize() {
+                const newWidth = wrapper.clientWidth;
+                if (newWidth !== danmakuManager.wrapperWidth) {
+                    danmakuManager.wrapperWidth = newWidth;
+                    // 如果某个弹幕的x超出新宽度，调整到新宽度右侧（但不强制重置，让它们自然滚出）
+                    danmakuManager.items.forEach((item) => {
+                        if (item.x > newWidth + 100) {
+                            item.x = newWidth + 50 + Math.random() * 150;
+                        }
+                    });
+                }
+            }
+
+            // 移除旧的resize监听，防止重复绑定
+            if (danmakuManager._resizeHandler) {
+                window.removeEventListener('resize', danmakuManager._resizeHandler);
+            }
+            danmakuManager._resizeHandler = handleResize;
+            window.addEventListener('resize', handleResize);
+        }
+
+        // ============================================================
+        //  每日一言
+        // ============================================================
+
+        async function fetchDailyQuote() {
+            try {
+                const resp = await fetch('https://v1.hitokoto.cn/');
+                const data = await resp.json();
+                const text = data.hitokoto || '愿盛夏永不落幕。';
+                const source = data.from || '';
+                document.getElementById('quoteText').textContent = text;
+                document.getElementById('quoteSource').textContent = source ? '—— ' + source : '';
+            } catch (e) {
+                document.getElementById('quoteText').textContent = '愿盛夏永不落幕。';
+                document.getElementById('quoteSource').textContent = '';
+            }
+        }
+
+        // ============================================================
+        //  随机背景
+        // ============================================================
+
+        function refreshBackground() {
+            const img = document.getElementById('bg-img');
+            img.src = 'https://picsum.photos/1920/1080?t=' + Date.now();
+            img.onload = function() {
+                this.style.opacity = '0.45';
+            };
+            img.onerror = function() {
+                this.style.opacity = '0.3';
+            };
+        }
+
+        // ============================================================
+        //  歌单描述折叠
+        // ============================================================
+
+        function initPlaylistDesc() {
+            const desc = document.getElementById('playlistDesc');
+            const btn = document.getElementById('toggleDescBtn');
+            let expanded = false;
+
+            desc.classList.remove('expanded');
+            btn.innerHTML = '<i class="fas fa-chevron-down"></i> 展开';
+
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                expanded = !expanded;
+                desc.classList.toggle('expanded', expanded);
+                this.innerHTML = expanded ?
+                    '<i class="fas fa-chevron-up"></i> 收起' :
+                    '<i class="fas fa-chevron-down"></i> 展开';
+            });
+        }
+
+        // ============================================================
+        //  开源项目模态框
+        // ============================================================
+
+        function renderOssList() {
+            const list = document.getElementById('ossList');
+            list.innerHTML = '';
+            ossProjects.forEach(p => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <i class="fas fa-cube"></i>
+                    <span class="lib-name">${p.name}</span>
+                    <span class="lib-desc">${p.desc}</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function openOssModal() {
+            document.getElementById('ossModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOssModal() {
+            document.getElementById('ossModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('ossTrigger').addEventListener('click', openOssModal);
+        document.getElementById('ossModalClose').addEventListener('click', closeOssModal);
+        document.getElementById('ossModal').addEventListener('click', function(e) {
+            if (e.target === this) closeOssModal();
+        });
+
+        // ============================================================
+        //  初始化
+        // ============================================================
+
+        function init() {
+            renderMessages();
+            renderOssList();
+            initDanmaku();
+            fetchDailyQuote();
+            refreshBackground();
+            initPlaylistDesc();
+
+            setInterval(refreshBackground, 30 * 60 * 1000);
+            setInterval(fetchDailyQuote, 2 * 60 * 60 * 1000);
+
+            // 页面可见性变化时，继续运行（不需要额外处理，因为raf自动适应）
+            console.log('🍃 盛夏未完 · Ma告别计划 已加载 (弹幕JS驱动)');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+
+</body>
+</html>
