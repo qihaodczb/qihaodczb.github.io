@@ -5,45 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>盛夏未完 · Ma告别计划</title>
 
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
     <!-- APlayer & Meting -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/meting/dist/Meting.min.js">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/meting/dist/Meting.min.js"></script>
 
     <style>
-        /* ---------- 全局 ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ---------- Variables & Global ---------- */
+        :root {
+            --bg: #0a0806;
+            --fg: #f0ebe5;
+            --muted: rgba(240,235,229,0.55);
+            --accent-1: #d4a574;
+            --accent-2: #c4956a;
+            --glass: rgba(255,255,255,0.04);
+            --glass-2: rgba(255,255,255,0.02);
         }
 
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.04);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(212, 165, 116, 0.4);
-            border-radius: 4px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* smoother, slightly larger scrollbar for visibility */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+        ::-webkit-scrollbar-thumb { background: rgba(212,165,116,0.35); border-radius: 8px; }
 
         body {
-            font-family: 'PingFang SC', 'Apple San', 'Helvetica Neue', -apple-system, sans-serif;
-            background: #0a0806;
-            color: #f0ebe5;
+            font-family: 'Inter', 'PingFang SC', -apple-system, 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
             min-height: 100vh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
         }
+
+        /* subtle default transition helper */
+        .transition-all { transition: all .28s ease; }
+
+        /* keep rest of original stylesheet intact below (edits limited) */
+
 
         /* ---------- 背景 ---------- */
         #bg-layer {
@@ -138,14 +144,14 @@
             position: relative;
         }
         .header h1 {
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             font-weight: 600;
-            letter-spacing: 4px;
-            background: linear-gradient(135deg, #f5e6d3 0%, #d4a574 50%, #c4956a 100%);
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--accent-1) 45%, var(--accent-2) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            text-shadow: 0 0 60px rgba(212, 165, 116, 0.15);
+            text-shadow: 0 6px 30px rgba(212,165,116,0.08);
             margin-bottom: 6px;
         }
         .header .sub {
